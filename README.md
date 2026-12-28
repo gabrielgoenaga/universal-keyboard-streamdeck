@@ -136,4 +136,4 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [CHANGELOG.md](CHANGELOG.md).
 
 ## Licencia
 
-Pendiente de selección por el autor del repositorio (ver informe de preparación Open Source).
+Distribuido bajo la licencia [MIT](LICENSE).
