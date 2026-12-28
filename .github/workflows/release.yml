@@ -1,0 +1,47 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run unit tests
+        working-directory: streamdeck-rs
+        run: cargo test --locked
+
+      - name: Build release binary
+        working-directory: streamdeck-rs
+        run: cargo build --release --locked
+
+      - name: Package release archive
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $stage = "release_pkg"
+          New-Item -ItemType Directory -Force -Path "$stage\assets\sounds" | Out-Null
+          Copy-Item "streamdeck-rs\target\release\streamdeck-rs.exe" "$stage\"
+          Copy-Item "README.md", "LICENSE", "CHANGELOG.md" "$stage\"
+          Copy-Item "assets\icon.ico", "assets\icon.png", "assets\tray.png" "$stage\assets\"
+          if (Test-Path "assets\sounds\notificacion.wav") {
+            Copy-Item "assets\sounds\notificacion.wav" "$stage\assets\sounds\"
+          }
+          $tag = "${{ github.ref_name }}"
+          Compress-Archive -Path "$stage\*" -DestinationPath "universal-keyboard-streamdeck-$tag-windows-x64.zip" -Force
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: universal-keyboard-streamdeck-*-windows-x64.zip

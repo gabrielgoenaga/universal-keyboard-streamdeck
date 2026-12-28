@@ -1,0 +1,36 @@
+# Compilación Rust
+/streamdeck-rs/target/
+**/target/
+
+# Entornos y temporales Python (scripts auxiliares)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Respaldos locales y configuraciones personales (pueden contener contraseñas de OBS)
+backup_pre_rust_*/
+*_backup*/
+*.bak
+*.bak_*
+*.tmp
+config.json
+!config.example.json
+
+# Logs e informes locales
+logs/
+*.log
+verification_report.json
+
+# Binarios externos pesados (el usuario debe descargarlos de fuentes oficiales)
+tools/*.exe
+
+# Archivos de audio personales opcionales (conservar solo el notificacion.wav generado)
+assets/sounds/*.mp3
+
+# Archivos del sistema operativo y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
